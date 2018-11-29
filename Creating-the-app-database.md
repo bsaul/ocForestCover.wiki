@@ -28,6 +28,7 @@ docker run -p 5984:5984 -d couchdb
 ```
 
 Then
+
 * Go to http://DATABASEURL:5984/_utils/#setup
 * Create admin user/pass
 
@@ -38,3 +39,5 @@ Then
 * --> Main config
 * --> couch_peruser 
 * --> enable : true
+
+Also set up CORS - allowable domains (?)
