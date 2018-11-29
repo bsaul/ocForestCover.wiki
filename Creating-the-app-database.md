@@ -1,0 +1,36 @@
+// Installing Docker
+// https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-docker-ce-1
+
+sudo apt-get update
+sudo apt-get install \
+    apt-transport-https \
+    ca-certificates \
+    curl \
+    software-properties-common
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+sudo add-apt-repository \
+   "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
+   $(lsb_release -cs) \
+   stable"
+sudo apt-get update
+sudo apt-get install docker-ce
+sudo docker run hello-world
+
+// Installing couchdb docker
+// http://docs.couchdb.org/en/2.2.0/install/docker.html
+// https://hub.docker.com/_/couchdb/
+docker pull couchdb
+docker run -d --name forestcover couchdb
+//docker run --name my-couchdb-app --link my-couchdb:couch couchdb
+docker run -p 5984:5984 -d couchdb
+
+// Go to http://68.183.114.219:5984/_utils/#setup
+// Enter user/pass
+
+// --> Config
+// --> CORS
+// --> Enable CORS
+
+// --> Main config
+// --> couch_peruser 
+// --> enable : true
