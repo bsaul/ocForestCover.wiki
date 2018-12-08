@@ -25,8 +25,7 @@ sudo docker run hello-world
 // https://hub.docker.com/_/couchdb/
 docker pull couchdb
 docker run -p 5984:5984 -p 6984:6984 -d --name forestcover couchdb
-//docker run --name my-couchdb-app --link my-couchdb:couch couchdb
-docker run -p 5984:5984 -d couchdb
+
 
 ```
 
