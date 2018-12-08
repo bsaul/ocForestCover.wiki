@@ -37,7 +37,13 @@ Then
 * --> Enable CORS
 
 * --> Main config
-* --> couch_peruser 
-* --> enable : true
-
+   * --> couch_peruser 
+      * --> enable : true
+   * --> daemons
+       * httpd: {couch_httpd, start_link, [https]}
+   * ssl (https://wiki.apache.org/couchdb/How_to_enable_SSL; http://docs.couchdb.org/en/stable/config/http.html)
+       * enable : true
+       * cert_file = /full/path/to/server_cert.pem
+       * key_file = /full/path/to/server_key.pem
+   
 Also set up CORS - allowable domains (?)
