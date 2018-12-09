@@ -1,6 +1,10 @@
 How I finally got a server with couchdb up and running:
 
 * Launch this bitnami AMI: https://bitnami.com/stack/couchdb/cloud/aws
+* Getting credentials:
+   * https://docs.bitnami.com/aws/infrastructure/couchdb/get-started/first-steps/
+* Set up ports: 5498 & 6498
+   * https://docs.bitnami.com/aws/faq/administration/use-firewall/
 * Follow these directions:
    * https://docs.bitnami.com/aws/infrastructure/couchdb/administration/connect-remotely/
        * open 5984 and 6984 in ec2 settings
