@@ -1,46 +1,16 @@
-Setting up the server
-* https://www.digitalocean.com/community/tutorials/how-to-create-a-self-signed-ssl-certificate-for-apache-in-ubuntu-18-04
+How I finally got a server with couchdb up and running:
 
-```
-Set up couchdb user: https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-14-04
-```
-
-```
-mkdir /etc/couchdb/cert
-cd /etc/couchdb/cert
-openssl genrsa > privkey.pem
-openssl req -new -x509 -key privkey.pem -out couchdb.pem -days 1095
-chmod 600 privkey.pem couchdb.pem
-chown couchdb privkey.pem couchdb.pem
-
-```
-
-```
-// Installing Docker
-// https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-docker-ce-1
-sudo apt-get update
-sudo apt-get install \
-    apt-transport-https \
-    ca-certificates \
-    curl \
-    software-properties-common
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
-sudo add-apt-repository \
-   "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
-   $(lsb_release -cs) \
-   stable"
-sudo apt-get update
-sudo apt-get install docker-ce
-sudo docker run hello-world
-
-// Installing couchdb docker
-// http://docs.couchdb.org/en/2.2.0/install/docker.html
-// https://hub.docker.com/_/couchdb/
-docker pull couchdb
-docker run -p 5984:5984 -p 6984:6984 -d --name forestcover couchdb
-
-
-```
+* Launch this bitnami AMI: https://bitnami.com/stack/couchdb/cloud/aws
+* Follow these directions:
+   * https://docs.bitnami.com/aws/infrastructure/couchdb/administration/connect-remotely/
+       * open 5984 and 6984 in ec2 settings
+   * https://docs.bitnami.com/aws/infrastructure/couchdb/administration/enable-ssl/
+       * one (major) gotcha: `server.crt` and `server.key` are not already created.
+       * so create them 
+           * `sudo openssl genrsa` --> Then paste that into `/opt/bitnami/couchdb/conf/server.key`
+           * `sudo openssl req -new -x509 -key /opt/bitnami/couchdb/conf/server.key -out /opt/bitnami/couchdb/conf/server.crt -days 1095`
+           * then restart: `sudo /opt/bitnami/ctlscript.sh restart couchdb`
+           * then check:  `curl https://127.0.0.1:6984/`
 
 Then
 
