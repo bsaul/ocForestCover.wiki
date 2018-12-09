@@ -1,6 +1,19 @@
 Setting up the server
 * https://www.digitalocean.com/community/tutorials/how-to-create-a-self-signed-ssl-certificate-for-apache-in-ubuntu-18-04
 
+```
+Set up couchdb user: https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-14-04
+```
+
+```
+mkdir /etc/couchdb/cert
+cd /etc/couchdb/cert
+openssl genrsa > privkey.pem
+openssl req -new -x509 -key privkey.pem -out couchdb.pem -days 1095
+chmod 600 privkey.pem couchdb.pem
+chown couchdb privkey.pem couchdb.pem
+
+```
 
 ```
 // Installing Docker
