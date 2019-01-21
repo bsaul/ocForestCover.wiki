@@ -1,3 +1,5 @@
 
 * https://wq.io/: modular, open source framework for building custom offline-capable mobile-friendly web apps for citizen science, crowdsourcing, and volunteered geographic information.
 * https://www.treezilla.org/treezilla/map/: "Treezilla is an exciting new platform for citizen science that everyone from school children to university students and the general public can get involved with. The idea is to map every tree in Britain. This will create a data-rich platform on which a wide range of citizen science investigations can be built." 
+* http://www.openforis.org/: "Open Foris is a set of free and open-source software tools that facilitates flexible and efficient data collection, analysis and reporting."
+* https://canopy.itreetools.org/: "With i-Tree Canopy, you review Google Maps aerial photography at random points to conduct a cover assessment within a defined project area."
